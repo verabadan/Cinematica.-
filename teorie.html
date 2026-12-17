@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teorie: Cinematica | Fizica Clasa a X-a (Profil Umanist)</title>
+    <style>
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-sub: #0b1120;
+            --accent: #10b981;
+            --accent-blue: #38bdf8;
+            --accent-red: #f87171;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 260px;
+            background: var(--bg-sub);
+            border-right: 1px solid var(--border);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+        .brand h2 { font-size: 1.2rem; color: var(--accent); margin-bottom: 6px; }
+        .brand p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; }
+        .nav-links { list-style: none; margin-top: 35px; display: flex; flex-direction: column; gap: 10px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            padding: 12px 16px;
+            border-radius: 10px;
+            display: block;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover { background: var(--bg-card); color: var(--text-light); }
+        .nav-links a.active { background: var(--accent); color: #052e16; font-weight: 700; }
+        .footer-info { font-size: 0.78rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 15px; }
+
+        .main-content { flex: 1; padding: 40px; max-width: 1000px; margin: 0 auto; }
+        .header-title { margin-bottom: 24px; }
+        .header-title h1 { font-size: 1.85rem; margin-bottom: 8px; }
+        .header-title p { color: var(--text-muted); }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .tab-btn {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 10px 18px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .tab-btn:hover { color: var(--text-light); border-color: var(--accent); }
+        .tab-btn.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
+
+        .theory-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+        .theory-section h2 {
+            font-size: 1.25rem;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .concept-item {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 0.94rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+        .concept-item strong { color: var(--accent-blue); display: block; margin-bottom: 4px; }
+
+        .diagram-box {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+        }
+        .diagram-box figcaption { font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; }
+
+        .formulas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .formula-box {
+            background: var(--bg-main);
+            border-left: 4px solid var(--accent-blue);
+            padding: 14px 16px;
+            border-radius: 10px;
+        }
+        .formula-box span { font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 6px; }
+        .formula-box code { font-size: 1.02rem; font-weight: 700; color: var(--text-light); }
+
+        .problem-card {
+            background: #064e3b33;
+            border: 1px solid #059669;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 18px;
+        }
+        .problem-card h3 { font-size: 1.05rem; color: var(--accent); margin-bottom: 8px; }
+        .problem-card p { line-height: 1.6; margin-bottom: 14px; }
+        .toggle-sol {
+            background: var(--accent);
+            color: #052e16;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .solution-steps {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed #059669;
+            display: none;
+            line-height: 1.7;
+            color: #d1fae5;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div>
+            <div class="brand">
+                <h2>⚛️ Fizica Clasa a X-a</h2>
+                <p>Cinematica • Profil Umanist<br>Cursant: Badan Vera</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">🏠 Acasă</a></li>
+                <li><a href="teorie.html" class="active">📘 Teorie</a></li>
+                <li><a href="simulari.html">🔬 Simulări</a></li>
+                <li><a href="calculator.html">🧮 Calculator</a></li>
+                <li><a href="teste.html">📝 Teste</a></li>
+            </ul>
+        </div>
+        <div class="footer-info">
+            Curriculum RM • Clasa a X-a (Umanist)<br>UPS „Ion Creangă” • © 2026
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="header-title">
+            <h1>Teorie: Cinematica (Profil Umanist)</h1>
+            <p>Conținut adaptat temelor obligatorii pentru profilul umanist din Capitolul I.</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="filtreaza('toate', this)">📚 Toate secțiunile</button>
+            <button class="tab-btn" onclick="filtreaza('sec1', this)">1. Modele, vectori &amp; erori</button>
+            <button class="tab-btn" onclick="filtreaza('sec2', this)">2. MRU &amp; trafic rutier</button>
+            <button class="tab-btn" onclick="filtreaza('sec3', this)">3. MRUV &amp; pe verticală</button>
+            <button class="tab-btn" onclick="filtreaza('sec4', this)">4. Mișcarea circulară uniformă</button>
+        </div>
+
+        <!-- Secțiunea 1 -->
+        <section class="theory-section" id="sec1">
+            <h2>1. Concepte de Bază, Vectori și Eroarea Relativă</h2>
+            <div class="concepts-grid">
+                <div class="concept-item">
+                    <strong>Punct material și mobil</strong>
+                    Punctul material este corpul ale cărui dimensiuni pot fi neglijate în condițiile date; mobilul este corpul în mișcare la care se neglijează dimensiunile și alte proprietăți irelevante.
+                </div>
+                <div class="concept-item">
+                    <strong>Sistem de referință</strong>
+                    Cuprinde corpul de referință, sistemul de coordonate legat rigid de el și instrumentele de măsurare a lungimilor și timpului.
+                </div>
+                <div class="concept-item">
+                    <strong>Distanța parcursă (<em>l</em>) și deplasarea (<em>s&#8407;</em>)</strong>
+                    Distanța parcursă este o mărime scalară egală cu lungimea traiectoriei; deplasarea este o mărime vectorială ce unește poziția inițială cu cea finală (|<em>s&#8407;</em>| &le; <em>l</em>).
+                </div>
+                <div class="concept-item">
+                    <strong>Eroarea absolută și eroarea relativă (&epsilon;)</strong>
+                    Eroarea absolută medie &Delta;<em>X&#772;</em> arată abaterea medie față de valoarea medie <em>X&#772;</em>; eroarea relativă &epsilon; = &Delta;<em>X&#772;</em> / <em>X&#772;</em> (exprimată adesea în %) indică precizia măsurării.
+                </div>
+            </div>
+
+            <figure class="diagram-box">
+                <svg width="100%" height="140" viewBox="0 0 500 130">
+                    <path d="M 80 95 Q 190 15, 270 65 T 420 40" fill="none" stroke="#38bdf8" stroke-width="3"/>
+                    <defs>
+                        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                            <path d="M0,0 L0,6 L9,3 z" fill="#f87171"/>
+                        </marker>
+                    </defs>
+                    <line x1="80" y1="95" x2="415" y2="41" stroke="#f87171" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+                    <circle cx="80" cy="95" r="6" fill="#f8fafc"/>
+                    <text x="65" y="115" fill="#f8fafc" font-weight="bold" font-size="14">A</text>
+                    <circle cx="420" cy="40" r="6" fill="#f8fafc"/>
+                    <text x="428" y="35" fill="#f8fafc" font-weight="bold" font-size="14">B</text>
+                    <text x="195" y="25" fill="#38bdf8" font-size="13" font-weight="600">distanță parcursă (l)</text>
+                    <text x="235" y="92" fill="#f87171" font-size="13" font-weight="600">deplasare (s&#8407;)</text>
+                </svg>
+                <figcaption>Compararea distanței parcurse de-a lungul traiectoriei cu vectorul deplasare.</figcaption>
+            </figure>
+        </section>
+
+        <!-- Secțiunea 2 -->
+        <section class="theory-section" id="sec2">
+            <h2>2. Mișcarea Rectilinie Uniformă (MRU) și Siguranța Rutieră</h2>
+            <p style="color: var(--text-muted);">În mișcarea rectilinie uniformă, mobilul parcurge deplasări egale în intervale egale de timp, având viteza constantă (<em>v&#8407;</em> = const., accelerația <em>a</em> = 0).</p>
+            <div class="formulas-grid">
+                <div class="formula-box">
+                    <span>Legea deplasării (pe axa Ox)</span>
+                    <code>s<sub>x</sub> = v<sub>x</sub> · t</code>
+                </div>
+                <div class="formula-box">
+                    <span>Legea mișcării rectilinii uniforme</span>
+                    <code>x = x<sub>0</sub> + v<sub>x</sub> · t</code>
+                </div>
+                <div class="formula-box">
+                    <span>Distanța parcursă în MRU</span>
+                    <code>l = |v<sub>x</sub>| · t</code>
+                </div>
+            </div>
+            <div class="problem-card">
+                <h3>Aplicație în traficul rutier (comportament preventiv)</h3>
+                <p>În timpul de reacție al conducătorului auto, vehiculul continuă să se deplaseze, iar la frânare parcurge un anumit <strong>drum (spațiu) de frânare</strong>. De aceea, adaptarea vitezei și păstrarea distanței de siguranță sunt esențiale la traversarea străzilor și a trecerilor la nivel cu calea ferată.</p>
+                <button class="toggle-sol" onclick="toggleRezolvare('sol1')">👁️ Vezi nota practică</button>
+                <div class="solution-steps" id="sol1">
+                    La viteze mai mari, atât distanța parcursă în timpul reacției, cât și drumul de frânare cresc semnificativ; oprirea unui vehicul nu este niciodată instantanee.
+                </div>
+            </div>
+        </section>
+
+        <!-- Secțiunea 3 -->
+        <section class="theory-section" id="sec3">
+            <h2>3. Mișcarea Rectilinie Uniform Variată (MRUV) și Mișcarea pe Verticală</h2>
+            <p style="color: var(--text-muted);">În MRUV, accelerația este constantă (<em>a&#8407;</em> = const.). Un caz important este <strong>mișcarea pe verticală</strong> (căderea liberă sau lansarea verticală), unde accelerația gravitațională este <em>g</em> &approx; 9,81 m/s<sup>2</sup> (în probleme adesea 9,8 m/s<sup>2</sup> sau 10 m/s<sup>2</sup>).</p>
+            <div class="formulas-grid">
+                <div class="formula-box">
+                    <span>Accelerația</span>
+                    <code>a&#8407; = &Delta;v&#8407; / &Delta;t</code>
+                </div>
+                <div class="formula-box">
+                    <span>Legea vitezei</span>
+                    <code>v<sub>x</sub> = v<sub>0x</sub> + a<sub>x</sub> · t</code>
+                </div>
+                <div class="formula-box">
+                    <span>Legea mișcării MRUV</span>
+                    <code>x = x<sub>0</sub> + v<sub>0x</sub>·t + (a<sub>x</sub>·t<sup>2</sup>)/2</code>
+                </div>
+                <div class="formula-box">
+                    <span>Lansare verticală în sus (axa Oy în sus)</span>
+                    <code>v<sub>y</sub> = v<sub>0</sub> - g·t; &nbsp; y = v<sub>0</sub>t - gt<sup>2</sup>/2</code>
+                </div>
+            </div>
+            <div class="problem-card">
+                <h3>Problemă model (MRUV)</h3>
+                <p>Un automobil pornește din repaus (<em>v<sub>0</sub></em> = 0) cu accelerația constantă <em>a</em> = 2 m/s<sup>2</sup>. Determinați viteza și distanța parcursă după <em>t</em> = 5 s.</p>
+                <button class="toggle-sol" onclick="toggleRezolvare('sol2')">👁️ Arată / Ascunde Rezolvarea</button>
+                <div class="solution-steps" id="sol2">
+                    • Viteza: <code>v = v<sub>0</sub> + a · t = 0 + 2 · 5 = 10 m/s</code><br>
+                    • Distanța parcursă: <code>l = (a · t<sup>2</sup>) / 2 = (2 · 25) / 2 = 25 m</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secțiunea 4 -->
+        <section class="theory-section" id="sec4">
+            <h2>4. Mișcarea Circulară Uniformă (MCU)</h2>
+            <p style="color: var(--text-muted);">În mișcarea circulară uniformă, mobilul se deplasează pe un cerc cu viteză liniară constantă în modul (<em>v</em> = const.), dar direcția vitezei se schimbă continuu, generând o accelerație orientată spre centrul cercului (<strong>accelerația centripetă</strong>).</p>
+            <div class="formulas-grid">
+                <div class="formula-box">
+                    <span>Perioada (<em>T</em>) și frecvența (&nu;)</span>
+                    <code>T = &Delta;t / N; &nbsp; &nu; = N / &Delta;t = 1 / T</code>
+                </div>
+                <div class="formula-box">
+                    <span>Viteza liniară și viteza unghiulară (&omega;)</span>
+                    <code>v = 2&pi;r / T = 2&pi;&nu;r; &nbsp; &omega; = 2&pi; / T = &omega;r / r</code>
+                </div>
+                <div class="formula-box">
+                    <span>Accelerația centripetă (<em>a<sub>c</sub></em>)</span>
+                    <code>a<sub>c</sub> = v<sup>2</sup> / r = &omega;<sup>2</sup>r</code>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function filtreaza(sectiuneId, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const sectiuni = document.querySelectorAll('.theory-section');
+            sectiuni.forEach(sec => {
+                sec.style.display = (sectiuneId === 'toate' || sec.id === sectiuneId) ? 'block' : 'none';
+            });
+        }
+
+        function toggleRezolvare(id) {
+            const sol = document.getElementById(id);
+            sol.style.display = (sol.style.display === 'block') ? 'none' : 'block';
+        }
+    </script>
+</body>
+</html>
